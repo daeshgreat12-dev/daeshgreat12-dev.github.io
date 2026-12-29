@@ -575,7 +575,7 @@ document.querySelectorAll('audio').forEach(a=>{
    btn.textContent='💬 التعليقات ('+items.length+')';
   }catch(e){box.querySelector('.cList').textContent='التعليقات حتشتغل بعد فتح قواعد Firebase'}
  }
- btn.onclick=()=>{box.style.display=box.style.display==='block'?'none':'block';if(!loaded){loaded=true;load()}};
+ btn.onclick=async()=>{box.style.display=box.style.display==='block'?'none':'block';if(!loaded){loaded=true;load()}};
  box.querySelector('button').onclick=async()=>{
   let name=box.querySelector('.cName').value.trim()||'زائر';
   let text=box.querySelector('.cText').value.trim();
@@ -905,7 +905,7 @@ body{padding-bottom:86px}
 <button data-t="اسأل"><span class="bi">🎙️</span>اسأل FB</button>
 </nav>
 <script>
-document.querySelectorAll('#bottomNav button').forEach(btn=>btn.onclick=()=>{
+document.querySelectorAll('#bottomNav button').forEach(btn=>btn.onclick=async()=>{
  let b=[...document.querySelectorAll('#pageTabs button')].find(x=>x.textContent.includes(btn.dataset.t));
  if(b)b.click();window.scrollTo({top:0,behavior:'smooth'});
 });
@@ -930,17 +930,17 @@ setInterval(()=>{
 <script>
 let tutor=document.createElement('div');tutor.id='tutor';
 tutor.innerHTML='<h3>🤖 مساعد FB للتدريس</h3><div id="tutorLog"><p>أهلاً بيك 🎓 اسألني عن: فتح Suno، كتابة Lyrics، برومبت Style، السرعة BPM، أو الغلاف والنشر.</p></div><div id="tutorRow"><input id="tutorQ" placeholder="اكتب سؤالك هنا..."><button id="tutorSend">اسأل</button></div>';
-let lp=document.getElementById('learnPage');
-if(lp)lp.insertBefore(tutor,lp.children[1]);
+let lpTutor=document.getElementById('learnPage');
+if(lpTutor)lpTutor.insertBefore(tutor,lpTutor.children[1]);
 let answers=[
- [/suno|افتح|أفتح|مولد|مولّد|ابدأ|أبدأ/, 'افتح suno.com وسجّل بـ Google، اضغط Create، فعّل Custom، حتلقى 3 خانات: Lyrics للكلمات، Style للأسلوب، Title لاسم الأغنية.'],
+ [/suno|افتح|أفتح|مولد|مولّد|ابدأ|أبدأ|اعمل|أعمل|اصنع|أصنع|انشئ|أنشئ|كيف/, 'افتح suno.com وسجّل بـ Google، اضغط Create، فعّل Custom، حتلقى 3 خانات: Lyrics للكلمات، Style للأسلوب، Title لاسم الأغنية.'],
  [/lyrics|كلمات|اكتب|أكتب/, 'قسّم الكلمات: [Intro] ثم [Verse 1] ثم [Chorus] ثم [Verse 2] ثم [Chorus] ثم [Outro]. الكورس أهم جزء، خليه 4 سطور سهلة وتتكرر.'],
  [/style|برومبت|اسلوب|أسلوب/, 'الأسلوب بالإنجليزي بالترتيب: النوع + الإحساس + الآلات + الصوت + السرعة. مثال: Sudanese Afro-fusion, emotional, oud and guitar, warm male vocal, 101 BPM, D minor'],
  [/bpm|سرعة|مقام/, 'السرعة: 80-95 هادية، 100-115 متوازنة، 120+ راقصة. المقام الصغير Minor حزين، والكبير Major فرحان.'],
  [/صوت|مغني|اوتوتيون|أوتوتيون/, 'اكتب الصوت بوضوح: Deep warm male vocal, emotional delivery, light auto-tune. غيّر كلمة واحدة كل مرة واسمع الفرق.'],
  [/غلاف|صورة|نشر|انشر|أنشر|يوتيوب|تيك/, 'الغلاف مربع واسم الأغنية بخط كبير. انشر على يوتيوب وتيك توك وفيسبوك، واكتب الكلمات والهاشتاقات في الوصف، وشارك الرابط في المنتدى هنا.'],
  [/تنزيل|انزل|أنزل|mp3|تحميل/, 'في Suno اضغط ⋮ جنب الأغنية، اختار Download، وبعدها MP3.'],
- [/سلام|اهلا|أهلا|مرحبا/, 'أهلاً بيك في عالم FB الموسيقي 👑 عايز تتعلم إيه النهاردة؟']
+ [/سلام|اهلا|أهلا|هلا|مرحبا|هاي/, 'أهلاً بيك في عالم FB الموسيقي 👑 عايز تتعلم إيه النهاردة؟']
 ];
 function tutorReply(){
  let q=tutorQ.value.trim();if(!q)return;
@@ -989,7 +989,7 @@ copyPrompt.onclick=async()=>{
 <script>
 let pageMap={'وطنية':null,'رومانسية':'romanticPage','تعلّم':'learnPage','المنتدى':'forumPage','اسأل':'askPage'};
 document.querySelectorAll('#bottomNav button').forEach(btn=>{
- btn.onclick=()=>{
+ btn.onclick=async()=>{
   ['romanticPage','videoPage','forumPage','learnPage','askPage'].forEach(id=>{
    let el=document.getElementById(id);if(el)el.style.display='none';
   });
@@ -1006,5 +1006,352 @@ document.querySelectorAll('#bottomNav button').forEach(btn=>{
   }
  };
 });
+</script><!--FBPRO29-->
+<script>
+setInterval(()=>{
+ let lp=document.getElementById('learnPage');
+ let t=document.getElementById('tutor');
+ let pb=document.getElementById('promptBuilder');
+ if(lp&&t&&lp.firstElementChild&&t.previousElementSibling!==lp.firstElementChild){
+  lp.firstElementChild.after(t);
+  t.style.display='block';
+  if(pb)t.after(pb);
+ }
+},700);
+</script><!--FBPRO30-->
+<script>
+setInterval(()=>{
+ let t=document.getElementById('tutor');
+ let pb=document.getElementById('promptBuilder');
+ if(t&&pb&&pb.previousElementSibling!==t)t.after(pb);
+},700);
+</script><!--FBPRO31-->
+<script>
+setInterval(()=>{
+ if(document.getElementById('promptBuilder'))return;
+ let t=document.getElementById('tutor');if(!t)return;
+ let pb=document.createElement('div');pb.id='promptBuilder';
+ pb.style.cssText='background:#111827;border:2px solid #38bdf8;border-radius:16px;padding:12px;margin:12px 0;color:#e2e8f0';
+ pb.innerHTML='<h3 style="color:#38bdf8;text-align:center">🎛️ مولّد برومبت الأغاني</h3>'+
+ '<select id="pbGenre" style="width:100%;margin:5px 0;padding:10px;border-radius:10px;background:#334155;color:#fff"><option>Sudanese Afro-fusion</option><option>Sudanese patriotic song</option><option>Sudanese romantic ballad</option><option>Swahili Afrobeats</option><option>Arabic pop</option></select>'+
+ '<select id="pbMood" style="width:100%;margin:5px 0;padding:10px;border-radius:10px;background:#334155;color:#fff"><option>emotional and proud</option><option>romantic and warm</option><option>happy and dancing</option><option>sad and nostalgic</option></select>'+
+ '<select id="pbInst" style="width:100%;margin:5px 0;padding:10px;border-radius:10px;background:#334155;color:#fff"><option>oud and guitar and soft piano</option><option>oud and drums</option><option>piano and strings</option><option>afro drums and bass</option></select>'+
+ '<select id="pbVocal" style="width:100%;margin:5px 0;padding:10px;border-radius:10px;background:#334155;color:#fff"><option>warm male vocal</option><option>deep strong male vocal</option><option>soft female vocal</option><option>male vocal with heavy auto-tune</option></select>'+
+ '<select id="pbBpm" style="width:100%;margin:5px 0;padding:10px;border-radius:10px;background:#334155;color:#fff"><option>85 BPM</option><option selected>101 BPM</option><option>115 BPM</option><option>125 BPM</option></select>'+
+ '<button id="buildPrompt2" style="width:100%;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px;font-weight:bold;padding:12px">ركّب البرومبت 🎵</button>'+
+ '<div id="promptOut2" style="display:none;background:#000;color:#7dd3fc;border-radius:12px;padding:12px;margin-top:10px;direction:ltr;text-align:left"></div>'+
+ '<button id="copyPrompt2" style="display:none;width:100%;background:#d4af37;color:#000;border:0;border-radius:30px;font-weight:bold;margin-top:8px;padding:10px">نسخ البرومبت</button>';
+ t.after(pb);
+ document.getElementById('buildPrompt2').onclick=()=>{
+  let out=document.getElementById('promptOut2');
+  out.textContent=[pbGenre.value,pbMood.value,pbInst.value,pbVocal.value,pbBpm.value,'D minor'].join(', ');
+  out.style.display='block';
+  document.getElementById('copyPrompt2').style.display='block';
+ };
+ document.getElementById('copyPrompt2').onclick=async e=>{
+  await navigator.clipboard.writeText(document.getElementById('promptOut2').textContent);
+  e.target.textContent='اتنسخ ✅';
+ };
+},700);
+</script><!--FBPRO32-->
+<script>
+tutorReply=async function(){
+ let q=tutorQ.value.trim();if(!q)return;
+ tutorLog.innerHTML+='<p class="me">'+q+'</p>';tutorQ.value='';
+ let wait=document.createElement('p');wait.textContent='🤖 بفكر...';tutorLog.append(wait);
+ try{
+  let prompt='انت مساعد تدريس في عالم FB الموسيقي. جاوب بالعربي فقط، ممنوع اي حرف لاتيني ما عدا Suno وBPM وAI وFB، وببساطة وخطوات قصيرة عن صناعة الاغاني بالذكاء الاصطناعي وSuno والكلمات والبرومبت. السؤال: '+q;
+  let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai-search');
+  let txt=await r.text();
+  wait.textContent='🤖 '+txt.replace(/\*\*/g,'').slice(0,900);
+ }catch(e){
+  wait.textContent='🤖 النت ضعيف، جرب تاني أو اسأل في صفحة اسأل FB 👑';
+ }
+ tutorLog.scrollTop=tutorLog.scrollHeight;
+};
+tutorSend.onclick=tutorReply;
+tutorQ.onkeydown=e=>{if(e.key==='Enter')tutorReply()};
+</script><!--FBPRO33-->
+<script>
+setInterval(()=>{
+ let t=document.getElementById('tutor');
+ if(!t||document.getElementById('voiceRow'))return;
+ let row=document.createElement('div');row.id='voiceRow';
+ row.style.cssText='display:flex;gap:8px;margin-top:8px';
+ row.innerHTML='<button id="micBtn" style="flex:1;background:#c8102e;color:#fff;border:0;border-radius:30px;font-weight:bold;padding:11px">🎤 اسأل بصوتك</button><button id="speakBtn" style="flex:1;background:#007a3d;color:#fff;border:0;border-radius:30px;font-weight:bold;padding:11px">🔊 اسمع الرد</button>';
+ t.append(row);
+ document.getElementById('micBtn').onclick=()=>{
+  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('المتصفح ده ما بيدعمش الصوت، جرب Chrome');return;}
+  let rec=new SR();rec.lang='ar-EG';
+  rec.onresult=e=>{
+   tutorQ.value=e.results[0][0].transcript;
+   tutorSend.click();
+  };
+  rec.start();
+ };
+ document.getElementById('speakBtn').onclick=()=>{
+  let ps=document.querySelectorAll('#tutorLog p:not(.me)');
+  let last=ps[ps.length-1];
+  if(!last)return;
+  let u=new SpeechSynthesisUtterance(last.textContent.replace('🤖',''));
+  u.lang='ar-EG';speechSynthesis.speak(u);
+ };
+},700);
+</script><!--FBPRO34-->
+<script>
+tutorReply=async function(){
+ let q=tutorQ.value.trim();if(!q)return;
+ tutorLog.innerHTML+='<p class="me">'+q+'</p>';tutorQ.value='';
+ let wait=document.createElement('p');wait.textContent='🤖 بفكر...';tutorLog.append(wait);
+ let prompt='انت مساعد تدريس في عالم FB الموسيقي. جاوب بالعربي فقط، ممنوع اي حرف لاتيني ما عدا Suno وBPM وAI وFB، ابحث اولا ثم جاوب ببساطة وخطوات قصيرة. السؤال: '+q;
+ for(let i=0;i<3;i++){
+  try{
+   let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai-search');
+   let txt=await r.text();
+   if(txt.includes('Free limit')){
+    wait.textContent='🤖 استنى عليا ثواني، بجهز الرد...';
+    await new Promise(res=>setTimeout(res,16000));
+    continue;
+   }
+   wait.textContent='🤖 '+txt.replace(/\*\*/g,'').slice(0,900);
+   tutorLog.scrollTop=tutorLog.scrollHeight;
+   return;
+  }catch(e){
+   await new Promise(res=>setTimeout(res,3000));
+  }
+ }
+ wait.textContent='🤖 الخدمة مشغولة دلوقتي، جرب بعد دقيقة أو اسأل في صفحة اسأل FB 👑';
+};
+tutorSend.onclick=tutorReply;
+tutorQ.onkeydown=e=>{if(e.key==='Enter')tutorReply()};
+</script><!--FBPRO35-->
+<script>
+setInterval(()=>{
+ if(document.getElementById('lyricAnalyzer'))return;
+ let pb=document.getElementById('promptBuilder');if(!pb)return;
+ let box=document.createElement('div');box.id='lyricAnalyzer';
+ box.style.cssText='background:#111827;border:2px solid #d4af37;border-radius:16px;padding:12px;margin:12px 0;color:#e2e8f0';
+ box.innerHTML='<h3 style="color:#d4af37;text-align:center">📝 محلل الكلمات</h3>'+
+ '<textarea id="lyricsIn" rows="6" placeholder="الصق كلمات أغنيتك هنا..." style="width:100%;box-sizing:border-box;background:#334155;color:#fff;border:1px solid #475569;border-radius:12px;padding:10px"></textarea>'+
+ '<button id="analyzeBtn" style="width:100%;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px;font-weight:bold;padding:12px;margin-top:8px">حلّل كلماتي 🔍</button>'+
+ '<div id="analyzeOut" style="display:none;background:#273449;border-radius:12px;padding:12px;margin-top:10px;white-space:pre-wrap"></div>';
+ pb.after(box);
+ document.getElementById('analyzeBtn').onclick=async()=>{
+  let lyrics=document.getElementById('lyricsIn').value.trim();
+  let out=document.getElementById('analyzeOut');
+  out.style.display='block';
+  if(lyrics.length<20){out.textContent='اكتب كلمات أطول شوية عشان أقدر أحللها 🎵';return;}
+  out.textContent='🤖 بحلّل كلماتك...';
+  let prompt='انت مساعد تدريس في عالم FB الموسيقي. حلل كلمات الاغنية دي بالعربي فقط وببساطة: 1 نقاط القوة 2 نقاط الضعف 3 كورس اقوى مقترح من 4 سطور. الكلمات: '+lyrics.slice(0,1200);
+  for(let i=0;i<3;i++){
+   try{
+    let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai-search');
+    let txt=await r.text();
+    if(txt.includes('Free limit')){
+     out.textContent='🤖 استنى عليا ثواني، بجهز التحليل...';
+     await new Promise(res=>setTimeout(res,16000));continue;
+    }
+    out.textContent='🤖 '+txt.replace(/\*\*/g,'').slice(0,1200);return;
+   }catch(e){await new Promise(res=>setTimeout(res,3000));}
+  }
+  out.textContent='الخدمة مشغولة، جرب بعد دقيقة 👑';
+ };
+},700);
+</script><!--FBPRO36-->
+<script>
+setInterval(()=>{
+ if(document.getElementById('ideaGen'))return;
+ let an=document.getElementById('lyricAnalyzer');if(!an)return;
+ let box=document.createElement('div');box.id='ideaGen';
+ box.style.cssText='background:#111827;border:2px solid #38bdf8;border-radius:16px;padding:12px;margin:12px 0;color:#e2e8f0';
+ box.innerHTML='<h3 style="color:#38bdf8;text-align:center">💡 مولّد أفكار أغاني</h3>'+
+ '<select id="ideaMood" style="width:100%;padding:10px;border-radius:10px;background:#334155;color:#fff"><option>حب وحنين</option><option>وطن وفخر</option><option>فرح ورقص</option><option>حزن وفراق</option><option>نجاح وطموح</option></select>'+
+ '<button id="ideaBtn" style="width:100%;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px;font-weight:bold;padding:12px;margin-top:8px">اديني فكرة أغنية 💡</button>'+
+ '<div id="ideaOut" style="display:none;background:#273449;border-radius:12px;padding:12px;margin-top:10px;white-space:pre-wrap"></div>';
+ an.after(box);
+ document.getElementById('ideaBtn').onclick=async()=>{
+  let mood=document.getElementById('ideaMood').value;
+  let out=document.getElementById('ideaOut');
+  out.style.display='block';out.textContent='🤖 بفكر لك في فكرة...';
+  let prompt='انت مساعد في عالم FB الموسيقي. ادي فكرة اغنية سودانية منطقية وبسيطة عن '+mood+'. اكتب باللهجة السودانية السهلة المفهومة. ممنوع تخترع اسماء اشخاص، وممنوع اي كلمة اجنبية، وممنوع رموز. الشكل بالضبط: عنوان الاغنية: ... ثم الفكرة: سطرين واضحين ثم الكورس: 4 سطور قصيرة بقافية واحدة ومعنى واضح.';
+  for(let i=0;i<3;i++){
+   try{
+    let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai-search');
+    let txt=await r.text();
+    if(txt.includes('Free limit')){
+     out.textContent='🤖 استنى عليا ثواني...';
+     await new Promise(res=>setTimeout(res,16000));continue;
+    }
+    out.textContent='💡 '+txt.replace(/[*#]/g,'').slice(0,1000);return;
+   }catch(e){await new Promise(res=>setTimeout(res,3000));}
+  }
+  out.textContent='الخدمة مشغولة، جرب بعد دقيقة 👑';
+ };
+},700);
+</script><!--FBPRO37-->
+<script>
+setInterval(()=>{
+ if(document.getElementById('coverGen'))return;
+ let ig=document.getElementById('ideaGen');if(!ig)return;
+ let box=document.createElement('div');box.id='coverGen';
+ box.style.cssText='background:#111827;border:2px solid #d4af37;border-radius:16px;padding:12px;margin:12px 0;color:#e2e8f0';
+ box.innerHTML='<h3 style="color:#d4af37;text-align:center">🎨 مولّد أغلفة الأغاني</h3>'+
+ '<input id="coverTitle" placeholder="اسم أغنيتك" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;background:#334155;color:#fff;border:1px solid #475569">'+
+  '<select id="coverMood" style="width:100%;padding:10px;border-radius:10px;background:#334155;color:#fff;margin-top:6px"><option value="romantic sunset over the Nile">رومانسي على النيل</option><option value="proud Sudanese flag colors and mountains">وطني بألوان العلم</option><option value="happy festival golden lights">فرح ومهرجان</option><option value="sad rainy night mysterious">حزين وممطر</option></select>'+
+ '<button id="coverBtn" style="width:100%;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px;font-weight:bold;padding:12px;margin-top:8px">ارسم الغلاف 🎨</button>'+
+ '<div id="coverOut" style="margin-top:10px;text-align:center"></div>';
+ ig.after(box);
+ document.getElementById('coverBtn').onclick=()=>{
+  let title=document.getElementById('coverTitle').value.trim()||'My Song';
+  let mood=document.getElementById('coverMood').value;let place='Sudan';
+  let out=document.getElementById('coverOut');
+  out.innerHTML='🤖 برسم الغلاف، استنى ثواني...';
+  let prompt='Ultra realistic cinematic Sudanese song album cover of '+place+' city in Sudan, Blue Nile river, Sudanese architecture and palm trees, '+mood+', high quality 8k, detailed, '+ mysterious Sudanese man in traditional clothes and cowboy hat, face in shadow, cinematic golden light, Nile river, text "'+title+'" in big beautiful letters';
+  let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&model=flux&nologo=true&seed='+Math.floor(Math.random()*99999);
+  let img=new Image();
+  img.style.cssText='width:100%;max-width:420px;border-radius:16px;border:3px solid #d4af37';
+  img.onload=()=>{out.innerHTML='';out.append(img);
+   let a=document.createElement('a');a.href=url;a.target='_blank';a.textContent='افتح الغلاف بحجمه الكامل';
+   a.style.cssText='display:block;color:#38bdf8;font-weight:bold;margin-top:8px';out.append(a);};
+  img.onerror=()=>{out.textContent='الرسم اتأخر، اضغط ارسم الغلاف تاني 🎨';};
+  img.src=url;
+ };
+},700);
+</script><!--FBPRO38-->
+<script>
+setInterval(()=>{
+ let ig=document.getElementById('ideaGen');
+ if(!ig)return;
+ let cg=document.getElementById('coverGen');
+ if(!cg){
+  cg=document.createElement('div');cg.id='coverGen';
+  cg.style.cssText='background:#111827;border:2px solid #d4af37;border-radius:16px;padding:12px;margin:12px 0;color:#e2e8f0';
+  cg.innerHTML='<h3 style="color:#d4af37;text-align:center">🎨 مولّد أغلفة الأغاني</h3>'+
+  '<input id="coverTitle" placeholder="اسم أغنيتك" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;background:#334155;color:#fff;border:1px solid #475569">'+
+  
+  '<select id="coverMood" style="width:100%;padding:10px;border-radius:10px;background:#334155;color:#fff;margin-top:6px"><option value="romantic sunset">رومانسي وقت الغروب</option><option value="proud Sudanese flag colors">وطني بألوان العلم</option><option value="happy festival golden lights">فرح ومهرجان</option><option value="sad rainy night">حزين وممطر</option></select>'+
+  '<button id="coverBtn" style="width:100%;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px;font-weight:bold;padding:12px;margin-top:8px">ارسم الغلاف 🎨</button>'+
+  '<div id="coverOut" style="margin-top:10px;text-align:center"></div>';
+  ig.after(cg);
+ }
+ let btn=document.getElementById('coverBtn');
+ if(btn&&!btn.dataset.ready){
+  btn.dataset.ready='1';
+  btn.onclick=async()=>{
+   let title=document.getElementById('coverTitle').value.trim()||'My Song';
+   let place='Sudan';
+   let mood=document.getElementById('coverMood').value;
+   let out=document.getElementById('coverOut');
+   out.innerHTML='🤖 بفهم معنى أغنيتك وبرسمها، استنى ثواني...';
+   let scene='';
+   try{
+    let ask='Song title in Arabic: '+title+'. Write ONE English image prompt only, no explanation, describing a cinematic scene that carries the meaning and feeling of this song title, set in Sudan, mysterious Sudanese man in traditional clothes and cowboy hat seen from behind face hidden, golden light, ultra realistic 8k, no text no letters.';
+    let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(ask)+'?model=openai');
+    scene=(await r.text()).slice(0,500);
+    if(scene.includes('Free limit'))scene='';
+   }catch(e){}
+   let prompt=scene||('Ultra realistic cinematic photo in Sudan, Blue Nile river, '+mood+', mysterious Sudanese man seen from behind, golden light, 8k, no text');
+   let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)+'?width=1024&height=1024&model=flux&nologo=true&seed='+Math.floor(Math.random()*99999);
+   let img=new Image();
+   img.style.cssText='width:100%;max-width:420px;border-radius:16px;border:3px solid #d4af37';
+   img.onload=()=>{
+    out.innerHTML='';
+    let wrap=document.createElement('div');
+    wrap.style.cssText='position:relative;display:inline-block;width:100%;max-width:420px';
+    wrap.append(img);
+    let cap=document.createElement('div');cap.textContent=title;
+    cap.style.cssText='position:absolute;bottom:14px;left:0;right:0;color:#d4af37;font-size:30px;font-weight:bold;text-shadow:0 2px 10px #000';
+    wrap.append(cap);out.append(wrap);
+    let dl=document.createElement('a');dl.textContent='⬇️ نزّل الغلاف';dl.href=url;dl.target='_blank';
+    dl.style.cssText='display:block;margin-top:10px;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;text-decoration:none;border-radius:30px;font-weight:bold;padding:12px';
+    out.append(dl);
+   };
+   img.onerror=()=>{out.textContent='الرسم اتأخر، استنى دقيقة واضغط تاني 🎨';};
+   img.src=url;
+  };
+ }
+},700);
+</script><!--FBPRO39-->
+<script>
+setInterval(()=>{
+ if(document.getElementById('shareFB'))return;
+ let b=document.createElement('button');b.id='shareFB';b.textContent='🔗 شارك عالم FB';
+ b.style.cssText='position:fixed;bottom:96px;left:12px;z-index:9999;background:linear-gradient(90deg,#007a3d,#c8102e);color:#fff;border:2px solid #d4af37;border-radius:30px;font-weight:bold;padding:10px 14px;box-shadow:0 4px 14px #000';
+ b.onclick=async()=>{
+  let data={title:'عالم FB - اسمع وتعلّم',text:'اسمع أغاني سودانية وتعلّم صناعة الأغاني بالذكاء الاصطناعي 🎵🧠',url:'https://fbjango.github.io/'};
+  if(navigator.share){try{await navigator.share(data);}catch(e){}}
+  else{await navigator.clipboard.writeText(data.url);b.textContent='✅ اتنسخ الرابط';setTimeout(()=>b.textContent='🔗 شارك عالم FB',2000);}
+ };
+ document.body.append(b);
+},700);
+</script><!--FBPRO40-->
+<script>
+setInterval(()=>{
+ document.querySelectorAll('audio').forEach((a,i)=>{
+  if(a.dataset.liked)return;a.dataset.liked='1';
+  let key='fbLike'+i;
+  let b=document.createElement('button');
+  let paint=()=>{b.textContent=localStorage.getItem(key)?'❤️ عجبتني':'🤍 عجبتني';};
+  b.style.cssText='background:#1e293b;color:#fff;border:1px solid #d4af37;border-radius:30px;font-weight:bold;padding:8px 14px;margin:6px';
+  paint();
+  b.onclick=()=>{localStorage.getItem(key)?localStorage.removeItem(key):localStorage.setItem(key,'1');paint();};
+  a.after(b);
+ });
+},900);
+</script><!--FBPRO42-->
+<script>
+setInterval(()=>{
+ let ig=document.getElementById('ideaGen');
+ if(!ig||document.getElementById('factoryFB'))return;
+ let d=document.createElement('div');d.id='factoryFB';
+ d.style.cssText='background:#111827;border:2px solid #d4af37;border-radius:16px;padding:12px;margin:12px 0;color:#e2e8f0';
+ d.innerHTML='<h3 style="color:#d4af37;text-align:center">🏭 مصنع الأغنية بضغطة واحدة</h3>'+
+ '<p style="text-align:center">اكتب كلمة واحدة، واصنع أغنية كاملة</p>'+
+ '<input id="factoryWord" placeholder="مثال: النيل، أمي، الغربة" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;background:#334155;color:#fff;border:1px solid #475569">'+
+ '<button id="factoryBtn" style="width:100%;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px;font-weight:bold;padding:12px;margin-top:8px">اصنع أغنيتي 🏭</button>'+
+ '<div id="factoryOut" style="margin-top:10px;white-space:pre-wrap;line-height:1.9"></div>';
+ ig.before(d);
+ document.getElementById('factoryBtn').onclick=async()=>{
+  let w=document.getElementById('factoryWord').value.trim();
+  let out=document.getElementById('factoryOut');
+  if(!w){out.textContent='اكتب كلمة الأول ✍️';return;}
+  out.textContent='🏭 بصنع أغنيتك عن '+w+'... استنى شوية';
+  try{
+   let ask='انت شاعر اغاني سوداني محترف. اكتب اغنية عن: '+w+'. قواعد صارمة: عربي سوداني بسيط وصحيح مية بالمية، ممنوع اي كلمة غلط او غير مفهومة، كل سطر قصير وقافية واحدة في كل مقطع، المعنى واضح ومترابط. ممنوع رموز # او *. الشكل بالضبط:
+العنوان: عنوان جميل
+[Intro]
+سطرين
+[Verse]
+اربعة اسطر
+[Chorus]
+اربعة اسطر تتكرر فيها كلمة '+w+'
+[Verse]
+اربعة اسطر
+[Chorus]
+نفس الكورس
+الستايل: سطر انجليزي واحد ل Suno';
+   let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(ask)+'?model=openai-large');
+   let txt=await r.text();
+   if(txt.includes('Free limit')){out.textContent='الخدمة مشغولة، استنى دقيقة واضغط تاني 🏭';return;}
+   out.textContent='✍️ كتبتها، دلوقتي براجعها واصلح اي غلطة...';
+   try{
+    let fix='راجع الاغنية دي واصلح اي غلطة لغوية او كلمة غير مفهومة او قافية مكسورة، وخليها سودانية بسيطة وصحيحة، من غير رموز # او *، وارجع الاغنية كاملة بنفس الشكل فقط:\n'+txt;
+    let r2=await fetch('https://text.pollinations.ai/'+encodeURIComponent(fix)+'?model=openai-large');
+    let t2=await r2.text();
+    if(t2 && !t2.includes('Free limit') && t2.length>80)txt=t2;
+   }catch(e){}
+   txt=txt.replace(/[#*]/g,'').trim();
+   out.textContent=txt;
+   let title=(txt.match(/العنوان:\s*(.+)/)||[])[1]||w;
+   let img=new Image();
+   img.style.cssText='width:100%;max-width:420px;border-radius:16px;border:3px solid #d4af37;display:block;margin:12px auto';
+   img.src='https://image.pollinations.ai/prompt/'+encodeURIComponent('Ultra realistic cinematic Sudanese album cover about '+w+', mysterious Sudanese man in traditional clothes and cowboy hat seen from behind face hidden, golden light, Nile river, 8k, no text no letters')+'?width=1024&height=1024&model=flux&nologo=true&seed='+Math.floor(Math.random()*99999);
+   out.append(img);
+   let cap=document.createElement('div');cap.textContent='🎨 غلاف: '+title;cap.style.cssText='text-align:center;color:#d4af37;font-weight:bold';
+   out.append(cap);
+  }catch(e){out.textContent='حصلت مشكلة، اضغط تاني 🏭';}
+ };
+},800);
 </script></body>
 </html>
