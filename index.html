@@ -33,7 +33,7 @@ h1{font-size:58px!important}
 audio{height:40px!important}
 .dl{padding:9px 22px!important;margin-top:12px!important;font-size:15px!important}
 .comments{max-width:400px!important;padding:18px!important}
-</style></head>
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e293b"><!--FBPRO12--></head>
 <body><!--extra-->
 <style>
 .langs{position:static;top:0;z-index:9;background:rgba(0,0,0,.85);padding:12px;text-align:center}
@@ -673,5 +673,13 @@ input{padding:10px!important;font-size:14px!important}
 .vCard div{height:150px!important;font-size:44px!important}
 .vCard a{padding:8px 12px!important;font-size:13px!important}
 </style>
+
+<button id="installBtn" style="display:none;position:fixed;left:12px;bottom:96px;z-index:9998;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:1px solid #d4af37;border-radius:30px">📲 ثبّت التطبيق</button>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+let installEvent=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;installBtn.style.display='block'});
+installBtn.onclick=async()=>{if(installEvent){installEvent.prompt();await installEvent.userChoice;installBtn.style.display='none'}};
+</script>
 </body>
 </html>
