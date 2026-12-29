@@ -278,5 +278,63 @@ miniSpeed.onclick=()=>{si=(si+1)%speeds.length;if(cur)cur.playbackRate=speeds[si
 miniFav.onclick=()=>{if(!cur)return;let i=favs.indexOf(cur.src);i>=0?favs.splice(i,1):favs.push(cur.src);localStorage.fbfav=JSON.stringify(favs);miniFav.textContent=i>=0?'🤍':'❤️'};
 onscroll=()=>topBtn.style.display=scrollY>500?'block':'none';
 </script>
+
+<!--FBPRO2-->
+<style>
+#proBar{margin:12px;padding:14px;border:1px solid #d4af37;border-radius:18px;background:linear-gradient(135deg,#1a0505,#0a1a0a);color:#fff;text-align:center}
+#proBar .nums{display:flex;justify-content:space-around;margin:10px 0}
+#proBar .nums b{color:#d4af37;font-size:22px;display:block}
+#proBar button{background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px;padding:10px 18px;margin:4px;font-size:15px}
+.playingCard{outline:2px solid #d4af37!important;box-shadow:0 0 24px #d4af3766}
+</style>
+<script>
+let aa=[...document.querySelectorAll('audio')];
+let bar=document.createElement('div');bar.id='proBar';
+let daySong=aa[new Date().getDate()%aa.length];
+function tOf(a){let c=a.closest('div');let h=c?c.querySelector('h1,h2,h3'):null;return h?h.textContent.trim():'أغنية'}
+bar.innerHTML='<div style="color:#d4af37;font-size:18px">⭐ أغنية اليوم: '+tOf(daySong)+'</div><div class="nums"><div><b>'+aa.length+'</b>أغنية</div><div><b id="playCount">'+(localStorage.fbplays||0)+'</b>تشغيل</div><div><b id="favCount">'+JSON.parse(localStorage.fbfav||'[]').length+'</b>مفضلة ❤️</div></div><button id="dayPlay">▶ شغّل أغنية اليوم</button><button id="shareSite">↗ شارك الموقع</button>';
+document.body.prepend(bar);
+dayPlay.onclick=()=>daySong.play();
+shareSite.onclick=async()=>{let d={title:'FB - Hamd Jango',text:'أغاني وطنية سودانية 🇸🇩',url:location.origin};try{await navigator.share(d)}catch(e){await navigator.clipboard.writeText(d.url);alert('اتنسخ رابط الموقع ✅')}};
+aa.forEach(a=>{
+ a.addEventListener('play',()=>{localStorage.fbplays=(+localStorage.fbplays||0)+1;playCount.textContent=localStorage.fbplays;aa.forEach(x=>{let c=x.closest('div');if(c)c.classList.toggle('playingCard',x===a)})});
+ a.addEventListener('pause',()=>{let c=a.closest('div');if(c)c.classList.remove('playingCard')});
+});
+setInterval(()=>favCount.textContent=JSON.parse(localStorage.fbfav||'[]').length,1500);
+</script>
+
+<!--FBPRO3-->
+<style>
+#appBox{position:fixed;inset:0;z-index:10000;background:#000a;display:none;align-items:center;justify-content:center}
+#appCard{background:#161616;border:1px solid #d4af37;border-radius:20px;padding:22px;width:82%;max-width:340px;text-align:center;color:#fff}
+#appCard h3{color:#d4af37;margin:0 0 16px}
+#appCard button{display:block;width:100%;margin:8px 0;padding:13px;border:0;border-radius:30px;font-size:16px;color:#fff;background:linear-gradient(90deg,#c8102e,#007a3d)}
+#appCard button.alt{background:#333}
+</style>
+<div id="appBox"><div id="appCard"><h3 id="appTitle">فتح الرابط</h3><button id="openApp">📱 فتح في التطبيق</button><button id="openWeb" class="alt">🌐 فتح في المتصفح</button><button id="openCancel" class="alt">إلغاء</button></div></div>
+<script>
+let targetUrl='',targetPkg='';
+const pkgs={'facebook.com':'com.facebook.katana','youtube.com':'com.google.android.youtube','youtu.be':'com.google.android.youtube','tiktok.com':'com.zhiliaoapp.musically'};
+const names={'com.facebook.katana':'فيسبوك','com.google.android.youtube':'يوتيوب','com.zhiliaoapp.musically':'تيك توك'};
+document.querySelectorAll('a[href]').forEach(a=>{
+ let href=a.href,pkg=null;
+ for(let d in pkgs)if(href.includes(d))pkg=pkgs[d];
+ if(!pkg)return;
+ a.addEventListener('click',e=>{
+  e.preventDefault();targetUrl=href;targetPkg=pkg;
+  appTitle.textContent='فتح '+names[pkg]+' إزاي؟';
+  appBox.style.display='flex';
+ });
+});
+openCancel.onclick=()=>appBox.style.display='none';
+appBox.onclick=e=>{if(e.target===appBox)appBox.style.display='none'};
+openWeb.onclick=()=>{appBox.style.display='none';window.open(targetUrl,'_blank')};
+openApp.onclick=()=>{
+ appBox.style.display='none';
+ let u=new URL(targetUrl);
+ let intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package='+targetPkg+';S.browser_fallback_url='+encodeURIComponent(targetUrl)+';end';
+ location.href=intent;
+};
+</script>
 </body>
 </html>
