@@ -36,7 +36,7 @@ audio{height:40px!important}
 </style></head>
 <body><!--extra-->
 <style>
-.langs{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.85);padding:12px;text-align:center}
+.langs{position:static;top:0;z-index:9;background:rgba(0,0,0,.85);padding:12px;text-align:center}
 .langs button{background:#111;color:#f6c453;border:1px solid #f6c453;border-radius:25px;padding:9px 16px;margin:3px;font-weight:bold;font-size:15px}
 .dl{display:inline-block;margin-top:14px;background:linear-gradient(90deg,#d21034,#007a3d);color:#fff!important;padding:11px 26px;text-decoration:none}
 .comments{max-width:560px;margin:35px auto;padding:22px;background:rgba(255,255,255,.06);border:1px solid rgba(246,196,83,.45);border-radius:22px;text-align:center}
@@ -215,5 +215,36 @@ function showPolicy(){let l=document.documentElement.lang||'ar';
 document.querySelectorAll('[data-pol]').forEach(e=>e.style.display=(e.dataset.pol==l)?'block':'none');}
 new MutationObserver(showPolicy).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.addEventListener('load',showPolicy);
-</script><div class="comments"><h2 id="comTitle">التعليقات والدردشة</h2><p id="comMsg">قريباً هنا تقدر تكتب تعليقك وتتكلم معانا</p></div></body>
+</script><div class="comments"><h2 id="comTitle">التعليقات والدردشة</h2><p id="comMsg">قريباً هنا تقدر تكتب تعليقك وتتكلم معانا</p></div><!--org-->
+<style>
+#langBtn{position:fixed;top:90px;inset-inline-end:10px;z-index:50;width:52px;height:52px;border-radius:50%;background:#111;color:#f6c453;border:2px solid #f6c453;font-size:24px;box-shadow:0 8px 22px rgba(0,0,0,.6)}
+.langs{display:none;position:fixed!important;top:150px;inset-inline-end:10px;z-index:50;flex-direction:column;background:rgba(0,0,0,.92)!important;border:1px solid #f6c453;border-radius:18px;padding:10px}
+.langs.open{display:flex}
+.toggleBtn{display:block;width:calc(100% - 24px);max-width:400px;margin:12px auto;padding:15px;background:linear-gradient(90deg,#1a1a1a,#2a1a05);color:#f6c453;border:1px solid #f6c453;border-radius:18px;font-size:18px;font-weight:bold}
+</style>
+<button id="langBtn" onclick="document.querySelector('.langs').classList.toggle('open')">🌐</button>
+<script>
+window.addEventListener('load',()=>{
+let search=document.getElementById('search');
+if(search){let box=search.closest('.box');
+let h1=document.querySelector('h1');
+h1.parentNode.insertBefore(box,h1);}
+[['policy','📜 سياسة الموقع وقواعده'],
+ ['accountBox','👤 إنشاء حساب / تسجيل الدخول'],
+ ['chatBox','💬 التعليقات والدردشة'],
+ ['adminBox','🛡 لوحة تحكم الإدارة']].forEach(([id,label])=>{
+let el=document.getElementById(id);if(!el)return;
+el.style.display='none';
+let b=document.createElement('button');
+b.className='toggleBtn';b.textContent=label+'  ▾';
+b.onclick=()=>{let open=el.style.display!='none';
+el.style.display=open?'none':'block';
+b.textContent=label+(open?'  ▾':'  ▴');
+if(!open)el.scrollIntoView({behavior:'smooth'});};
+el.parentNode.insertBefore(b,el);});
+document.querySelectorAll('.langs button').forEach(b=>
+b.addEventListener('click',()=>document.querySelector('.langs').classList.remove('open')));
+});
+</script>
+<!--/org--></body>
 </html>
