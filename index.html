@@ -716,5 +716,134 @@ tabLearn.onclick=()=>{
 };
 ['tabSudan','tabRomantic'].forEach(id=>document.getElementById(id).addEventListener('click',()=>learnPage.style.display='none'));
 </script>
+
+<!--FBPRO14-->
+<script>
+let beginner=document.createElement('div');
+beginner.innerHTML=`
+<details open><summary>الدرس 0: افتح مولّد الأغاني من الصفر</summary>
+<p>1️⃣ افتح المتصفح واكتب: <b>suno.com</b></p>
+<p>2️⃣ اضغط <b>Sign Up</b> وسجّل بحساب Google</p>
+<p>3️⃣ اضغط زر <b>Create</b> اللي فوق</p>
+<p>4️⃣ فعّل وضع <b>Custom</b>، حتظهر لك 3 خانات: Lyrics و Style و Title</p>
+<p>5️⃣ الصق الكلمات في Lyrics، والأسلوب في Style، واسم الأغنية في Title</p>
+<p>6️⃣ اضغط <b>Create</b> واستنى دقيقة، حتطلع لك نسختين، اسمعهم واختار الأحلى</p>
+<p>7️⃣ للتنزيل: اضغط ⋮ جنب الأغنية ثم <b>Download</b> ثم MP3</p>
+</details>
+<details><summary>قالب Lyrics جاهز للنسخ</summary>
+<p>امسح الكلام اللي بين القوسين واكتب كلماتك مكانه:</p>
+<code>[Intro]
+(كلمة أو آهة قصيرة)
+
+[Verse 1]
+(4 سطور تحكي القصة)
+
+[Chorus]
+(4 سطور هي أهم جزء، تتكرر وتتحفظ)
+
+[Verse 2]
+(4 سطور تكمل القصة)
+
+[Chorus]
+(نفس الكورس تاني)
+
+[Outro]
+(سطر أخير هادي)</code>
+<button class="copyP">نسخ القالب</button>
+</details>
+<details><summary>قالب Style جاهز للنسخ</summary>
+<p>الأسلوب بيتكتب بالإنجليزي دايماً، بالترتيب ده: النوع، الإحساس، الآلات، الصوت، السرعة:</p>
+<code>Sudanese Afro-fusion, emotional, oud and guitar, warm male vocal, 101 BPM, D minor</code>
+<button class="copyP">نسخ القالب</button>
+<p>غيّر كلمة واحدة كل مرة: الآلة أو السرعة أو الإحساس، واسمع الفرق.</p>
+</details>
+<details><summary>مثال كامل جاهز للتجربة</summary>
+<p>انسخ ده في خانة Lyrics:</p>
+<code>[Intro]
+Oh Sudan, my home
+
+[Verse 1]
+From the Nile to the desert sand
+I carry your name in my hand
+
+[Chorus]
+Sudan, land of my heart
+From you I will never part</code>
+<button class="copyP">نسخ الكلمات</button>
+<p>وده في خانة Style:</p>
+<code>Sudanese patriotic song, proud and emotional, oud and drums, strong male vocal, 95 BPM</code>
+<button class="copyP">نسخ الأسلوب</button>
+<p class="task">✍️ واجب: جرّب المثال ده، وبعدها غيّر سطر واحد بس بكلماتك.</p>
+</details>`;
+let lp=document.getElementById('learnPage');
+lp.insertBefore(beginner,lp.children[1]);
+beginner.querySelectorAll('.copyP').forEach(b=>b.onclick=async()=>{
+ await navigator.clipboard.writeText(b.previousElementSibling.textContent);
+ b.textContent='اتنسخ ✅';setTimeout(()=>b.textContent='نسخ',1500);
+});
+</script>
+
+<!--FBPRO15-->
+<style>
+#askPage{display:none;max-width:600px;margin:0 auto;padding:10px}
+#askPage h2{text-align:center;color:#f9a8d4}
+#askPage input{width:100%;box-sizing:border-box;margin:4px 0;background:#334155;color:#fff;border:1px solid #475569;border-radius:10px}
+#sendQ{width:100%;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px}
+.qItem{background:#273449;border:1px solid #f9a8d4;border-radius:12px;padding:12px;margin:8px 0;color:#fff;text-align:right}
+.qItem b{color:#d4af37}
+.answer{background:#111827;border-radius:10px;padding:10px;margin-top:8px;color:#7dd3fc}
+#adminBtn{background:none;border:0;color:#64748b;font-size:13px}
+</style>
+<section id="askPage">
+<h2>📩 اسأل FB</h2>
+<p style="text-align:center;color:#e2e8f0">عايز رأيي في أغنيتك؟ أو عندك سؤال عن صناعة الأغاني؟ اكتب هنا وحرد عليك 👑</p>
+<input id="qName" placeholder="اسمك">
+<input id="qText" placeholder="سؤالك أو رابط أغنيتك...">
+<button id="sendQ">إرسال 📩</button>
+<div id="qList" style="margin-top:14px">⏳</div>
+<button id="adminBtn">🔑</button>
+</section>
+<script>
+let tabAsk=document.createElement('button');tabAsk.textContent='📩 اسأل FB';
+document.getElementById('pageTabs').append(tabAsk);
+let isAdmin=localStorage.fbadmin==='1';
+adminBtn.onclick=()=>{
+ if(prompt('كلمة الإدارة')==='fb2026'){localStorage.fbadmin='1';isAdmin=true;alert('أهلاً بيك يا FB 👑');loadQ()}
+};
+async function loadQ(){
+ try{
+  let r=await fetch(FBURL+'/questions?key='+FBKEY+'&pageSize=100');
+  let d=await r.json();
+  let docs=(d.documents||[]).sort((a,b)=>(b.fields.time?.integerValue||0)-(a.fields.time?.integerValue||0));
+  qList.innerHTML=docs.length?docs.map(doc=>{
+   let f=doc.fields;
+   return '<div class="qItem"><b>'+(f.name?.stringValue||'زائر')+':</b> '+(f.text?.stringValue||'')+
+   (f.answer?.stringValue?'<div class="answer">👑 FB: '+f.answer.stringValue+'</div>':'<div style="color:#94a3b8;margin-top:6px">⏳ لسه ما رديتش</div>')+
+   (isAdmin?'<input placeholder="ردك..." id="ans_'+doc.name.split('/').pop()+'"><button onclick="replyQ(\''+doc.name+'\')">رد 👑</button>':'')+'</div>';
+  }).join(''):'لسه ما فيش أسئلة، اسأل انت الأول 📩';
+ }catch(e){qList.textContent='الأسئلة حتشتغل بعد فتح قواعد Firebase'}
+}
+window.replyQ=async(docName)=>{
+ let id=docName.split('/').pop();
+ let text=document.getElementById('ans_'+id).value.trim();
+ if(!text)return;
+ let r=await fetch('https://firestore.googleapis.com/v1/'+docName+'?key='+FBKEY+'&updateMask.fieldPaths=answer',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{answer:{stringValue:text}}})});
+ if(r.ok)loadQ();else alert('الرد ما اتبعتش، محتاجين قواعد Firebase');
+};
+sendQ.onclick=async()=>{
+ let name=qName.value.trim()||'زائر',text=qText.value.trim();
+ if(!text)return alert('اكتب سؤالك الأول');
+ let r=await fetch(FBURL+'/questions?key='+FBKEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{name:{stringValue:name},text:{stringValue:text},time:{integerValue:Date.now()}}})});
+ if(r.ok){qText.value='';alert('وصل سؤالك ✅ حرد عليك هنا');loadQ()}else alert('لسه محتاجين نفتح قواعد Firebase');
+};
+tabAsk.onclick=()=>{
+ askPage.style.display='block';romanticPage.style.display='none';videoPage.style.display='none';forumPage.style.display='none';learnPage.style.display='none';
+ otherCards().forEach(c=>c.style.display='none');
+ let p=document.getElementById('pages');if(p)p.style.display='none';
+ document.querySelectorAll('#pageTabs button').forEach(b=>b.classList.remove('on'));tabAsk.classList.add('on');
+ askPage.scrollIntoView({behavior:'smooth'});loadQ();
+};
+['tabSudan','tabRomantic'].forEach(id=>document.getElementById(id).addEventListener('click',()=>askPage.style.display='none'));
+</script>
 </body>
 </html>
