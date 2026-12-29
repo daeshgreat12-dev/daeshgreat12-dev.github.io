@@ -246,5 +246,37 @@ document.querySelectorAll('.langs button').forEach(b=>
 b.addEventListener('click',()=>document.querySelector('.langs').classList.remove('open')));
 });
 </script>
-<!--/org--></body>
+<!--/org-->
+<!--FBPRO1-->
+<style>
+#mini{position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#111d;border:1px solid #d4af37;border-radius:16px;padding:10px;color:#fff;display:none;backdrop-filter:blur(8px)}
+#mini b{display:block;font-size:14px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .row{display:flex;gap:8px;align-items:center}
+#mini button{background:#d4af37;border:0;border-radius:50%;width:42px;height:42px;font-size:18px}
+#mini input{flex:1;accent-color:#d4af37}
+#topBtn{position:fixed;right:14px;bottom:96px;z-index:9998;width:44px;height:44px;border-radius:50%;border:1px solid #d4af37;background:#111;color:#d4af37;font-size:20px;display:none}
+</style>
+<div id="mini"><b id="miniTitle">🎵</b><div class="row"><button id="miniPlay">⏸</button><button id="miniNext">⏭</button><input id="miniBar" type="range" min="0" max="100" value="0"><button id="miniSpeed" style="font-size:12px">1x</button><button id="miniFav">🤍</button></div></div>
+<button id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+let audios=[...document.querySelectorAll('audio')],cur=null,speeds=[1,1.25,1.5,.75],si=0;
+let favs=JSON.parse(localStorage.fbfav||'[]');
+function titleOf(a){let c=a.closest('div');let h=c?c.querySelector('h1,h2,h3,b'):null;return h?h.textContent.trim():decodeURIComponent(a.src.split('/').pop())}
+function show(a){cur=a;mini.style.display='block';miniTitle.textContent='🎵 '+titleOf(a);miniFav.textContent=favs.includes(a.src)?'❤️':'🤍'}
+audios.forEach((a,i)=>{
+ a.addEventListener('play',()=>{audios.forEach(x=>{if(x!==a)x.pause()});show(a);miniPlay.textContent='⏸'});
+ a.addEventListener('pause',()=>{if(cur===a)miniPlay.textContent='▶'});
+ a.addEventListener('ended',()=>{let n=audios[i+1]||audios[0];if(n)n.play()});
+ a.addEventListener('timeupdate',()=>{if(cur===a&&a.duration){miniBar.value=a.currentTime/a.duration*100;localStorage['pos_'+a.src]=a.currentTime}});
+ let p=parseFloat(localStorage['pos_'+a.src]||0);
+ a.addEventListener('loadedmetadata',()=>{if(p>5&&p<a.duration-5)a.currentTime=p});
+});
+miniPlay.onclick=()=>{if(cur)cur.paused?cur.play():cur.pause()};
+miniNext.onclick=()=>{if(!cur)return;let i=audios.indexOf(cur);audios[(i+1)%audios.length].play()};
+miniBar.oninput=()=>{if(cur&&cur.duration)cur.currentTime=miniBar.value/100*cur.duration};
+miniSpeed.onclick=()=>{si=(si+1)%speeds.length;if(cur)cur.playbackRate=speeds[si];miniSpeed.textContent=speeds[si]+'x'};
+miniFav.onclick=()=>{if(!cur)return;let i=favs.indexOf(cur.src);i>=0?favs.splice(i,1):favs.push(cur.src);localStorage.fbfav=JSON.stringify(favs);miniFav.textContent=i>=0?'🤍':'❤️'};
+onscroll=()=>topBtn.style.display=scrollY>500?'block':'none';
+</script>
+</body>
 </html>
