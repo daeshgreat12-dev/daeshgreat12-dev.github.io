@@ -985,5 +985,26 @@ copyPrompt.onclick=async()=>{
  await navigator.clipboard.writeText(promptOut.textContent);
  copyPrompt.textContent='اتنسخ ✅';setTimeout(()=>copyPrompt.textContent='نسخ البرومبت',1500);
 };
+</script><!--FBPRO28-->
+<script>
+let pageMap={'وطنية':null,'رومانسية':'romanticPage','تعلّم':'learnPage','المنتدى':'forumPage','اسأل':'askPage'};
+document.querySelectorAll('#bottomNav button').forEach(btn=>{
+ btn.onclick=()=>{
+  ['romanticPage','videoPage','forumPage','learnPage','askPage'].forEach(id=>{
+   let el=document.getElementById(id);if(el)el.style.display='none';
+  });
+  let target=pageMap[btn.dataset.t];
+  if(target){
+   let el=document.getElementById(target);
+   if(el){el.style.display='block';el.scrollIntoView({behavior:'smooth'});}
+   if(typeof otherCards==='function')otherCards().forEach(c=>c.style.display='none');
+   let p=document.getElementById('pages');if(p)p.style.display='none';
+  }else{
+   if(typeof otherCards==='function')otherCards().forEach(c=>c.style.display='');
+   let p=document.getElementById('pages');if(p)p.style.display='';
+   window.scrollTo({top:0,behavior:'smooth'});
+  }
+ };
+});
 </script></body>
 </html>
