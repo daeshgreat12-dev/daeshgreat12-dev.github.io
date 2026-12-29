@@ -859,5 +859,36 @@ if(h1){
  h1.after(tag);
 }
 </script>
-</body>
+
+<!--FBPRO17-->
+<a href="fb.apk" download style="display:block;max-width:420px;margin:14px auto;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;text-align:center;font-weight:bold;font-size:18px;padding:14px;border-radius:30px;border:2px solid #d4af37;text-decoration:none">📲 نزّل تطبيق عالم FB مجاناً</a>
+<a href="fb.apk" download style="position:fixed;left:10px;top:118px;z-index:9999;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;font-weight:bold;padding:10px 14px;border-radius:30px;border:2px solid #d4af37;text-decoration:none"><!--FBPRO18-->📲 نزّل التطبيق</a><!--FBPRO21--><script>
+let lb=document.getElementById('langBtn')||[...document.querySelectorAll('button')].find(b=>b.textContent.includes('🌐'));
+if(lb){
+ lb.textContent='☰ تغيير اللغة';
+ lb.style.cssText='position:fixed;left:10px;top:10px;z-index:9999;background:#273449;color:#fff;border:2px solid #d4af37;border-radius:30px;padding:9px 16px;font-weight:bold;font-size:15px';
+}
+let dl=[...document.querySelectorAll('a[href="fb.apk"]')].pop();
+if(dl)dl.style.cssText='position:fixed;left:10px;top:62px;z-index:9999;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;font-weight:bold;padding:10px 16px;border-radius:30px;border:2px solid #d4af37;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.5)';
+</script><!--FBPRO22--><script>
+let lb2=document.getElementById('langBtn')||[...document.querySelectorAll('button')].find(b=>b.textContent.includes('تغيير اللغة'));
+let sb=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='🔍');
+if(sb)sb.style.display='none';
+if(lb2){
+ lb2.textContent='☰ اللغة';
+ lb2.style.cssText='background:#273449;color:#fff;border:2px solid #d4af37;border-radius:30px;padding:6px 14px;font-weight:bold;font-size:14px;margin:0 6px';
+ let lg=document.getElementById('logo');
+ if(lg&&lg.parentElement)lg.after(lb2);
+}
+</script><!--FBPRO23--><script>
+setInterval(()=>{
+ let lb=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('اللغة'));
+ let lg=document.getElementById('logo');
+ if(lb&&lg){
+  lb.textContent='☰ اللغة';
+  lb.style.cssText='position:static;background:#273449;color:#fff;border:2px solid #d4af37;border-radius:30px;padding:6px 14px;font-weight:bold;font-size:14px;margin:0 6px;width:auto;height:auto';
+  if(lb.previousElementSibling!==lg)lg.after(lb);
+ }
+},500);
+</script></body>
 </html>
