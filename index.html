@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FB | أغاني وطنية سودانية</title>
+<title>عالم FB الموسيقي | أغاني سودانية عالمية</title>
 <style>
 body { margin:0; font-family:sans-serif; background:#0d0d0d; color:#fff; text-align:center; }
 header { padding:60px 20px 40px; background:linear-gradient(180deg,#1a1a1a,#0d0d0d); }
@@ -844,6 +844,20 @@ tabAsk.onclick=()=>{
  askPage.scrollIntoView({behavior:'smooth'});loadQ();
 };
 ['tabSudan','tabRomantic'].forEach(id=>document.getElementById(id).addEventListener('click',()=>askPage.style.display='none'));
+</script>
+
+<!--FBPRO16-->
+<script>
+document.title='عالم FB الموسيقي | أغاني سودانية عالمية';
+let lg=document.getElementById('logo');
+if(lg)lg.textContent='👑 عالم FB الموسيقي';
+let h1=document.querySelector('h1');
+if(h1){
+ let tag=document.createElement('p');
+ tag.textContent='اسمع 🎵 • تعلّم 🎓 • ناقش 💬 • اسأل 📩';
+ tag.style.cssText='text-align:center;color:#d4af37;font-weight:bold;margin:4px 0 10px';
+ h1.after(tag);
+}
 </script>
 </body>
 </html>
