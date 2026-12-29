@@ -111,8 +111,8 @@ window.addEventListener('load',()=>setLang(localStorage.getItem('lang')||'ar'));
 <input id="uName" placeholder="الاسم">
 <input id="uEmail" placeholder="الإيميل">
 <input id="uPass" type="password" placeholder="كلمة السر">
-<button onclick="soon()">إنشاء حساب</button>
-<button onclick="soon()">تسجيل الدخول</button>
+<button>إنشاء حساب</button>
+<button>تسجيل الدخول</button>
 <hr>
 <h2>🎵 شارك أغنيتك MP3</h2>
 <input id="songTitle" placeholder="عنوان الأغنية">
@@ -130,11 +130,11 @@ window.addEventListener('load',()=>setLang(localStorage.getItem('lang')||'ar'));
 </div>
 <div class="box" id="adminBox">
 <h2>🛡 لوحة تحكم الإدارة</h2>
-<p>هنا توافق على الأغاني المرفوعة أو ترفضها، وتحذف المخالف، وتشوف الإحصائيات، بعد ربط Supabase.</p>
+<p>هنا توافق على الأغاني المرفوعة أو ترفضها، وتحذف المخالف، وتشوف الإحصائيات، بعد ربط Firebase.</p>
 <button onclick="soon()">دخول الإدارة</button>
 </div>
 <script>
-function soon(){alert('قريباً، بعد ربط Supabase حتشتغل بجد');}
+function soon(){alert('قريباً، بعد ربط Firebase حتشتغل بجد');}
 function filterCat(c){document.querySelectorAll('.card').forEach(e=>{
 e.style.display=(c=='all'||e.dataset.cat==c)?'block':'none';});}
 document.addEventListener('input',e=>{
@@ -148,7 +148,7 @@ if(!document.getElementById('agree').checked){m.textContent='لازم توافق
 if(!f){m.textContent='اختار ملف MP3 الأول';return;}
 if(!f.name.toLowerCase().endsWith('.mp3')){m.textContent='مرفوض: الملفات MP3 فقط';return;}
 if(f.size>15*1024*1024){m.textContent='مرفوض: أقصى حجم 15 MB';return;}
-m.textContent='الملف سليم وجاهز، الرفع الحقيقي بعد ربط Supabase';}
+m.textContent='الملف سليم وجاهز، الرفع الحقيقي بعد ربط Firebase';}
 window.addEventListener('load',()=>{
 document.querySelectorAll('.card').forEach(card=>{
 card.dataset.cat='patriotic';
