@@ -247,6 +247,78 @@ b.addEventListener('click',()=>document.querySelector('.langs').classList.remove
 });
 </script>
 <!--/org-->
+
+<!--FBPRO6-->
+<style>
+#pageTabs{display:flex;justify-content:center;gap:10px;margin:16px 12px;flex-wrap:wrap}
+#pageTabs button{border:1px solid #d4af37;background:#161616;color:#fff;border-radius:30px;padding:12px 20px;font-size:16px}
+#pageTabs button.on{background:linear-gradient(90deg,#c8102e,#007a3d);font-weight:bold}
+#romanticPage{display:none}
+#romanticPage h2{text-align:center;color:#f9a8d4}
+.rCard{max-width:560px;margin:16px auto;background:#273449;border:1px solid #ec4899;border-radius:14px;padding:18px;text-align:center;color:#fff}
+.rCard audio{width:100%;margin:12px 0}
+.rCard a{display:inline-block;background:#ec4899;color:#fff;text-decoration:none;border-radius:30px;padding:10px 22px}
+</style>
+<div id="pageTabs"><button id="tabSudan" class="on">🇸🇩 أغاني وطنية</button><button id="tabRomantic">💕 رومانسية بالسواحيلية</button></div>
+<section id="romanticPage">
+<h2>💕 أغاني رومانسية بالسواحيلية</h2>
+<div class="rCard"><h3>Maisha 💕</h3><p>أغنية رومانسية بالسواحيلية</p><audio controls preload="metadata" src="Maisha.mp3"></audio><a href="Maisha.mp3" download>⬇ تحميل MP3</a></div>
+<div class="rCard"><h3>Kumbukumbu 💕</h3><p>أغنية رومانسية بالسواحيلية</p><audio controls preload="metadata" src="Kumbukumbu.mp3"></audio><a href="Kumbukumbu.mp3" download>⬇ تحميل MP3</a></div>
+</section>
+<script>
+function otherCards(){
+ return [...document.querySelectorAll('audio')].filter(a=>!a.closest('#romanticPage')).map(a=>{
+  let c=a.parentElement;
+  while(c.parentElement&&c.parentElement.querySelectorAll('audio').length===1)c=c.parentElement;
+  return c;
+ });
+}
+tabRomantic.onclick=()=>{
+ romanticPage.style.display='block';
+ otherCards().forEach(c=>c.style.display='none');
+ let p=document.getElementById('pages');if(p)p.style.display='none';
+ tabRomantic.classList.add('on');tabSudan.classList.remove('on');
+ romanticPage.scrollIntoView({behavior:'smooth'});
+};
+tabSudan.onclick=()=>{
+ romanticPage.style.display='none';
+ otherCards().forEach(c=>c.style.display='');
+ let p=document.getElementById('pages');if(p)p.style.display='flex';
+ tabSudan.classList.add('on');tabRomantic.classList.remove('on');
+ scrollTo({top:0,behavior:'smooth'});
+};
+</script>
+
+<!--FBPRO7-->
+<style>
+#videoPage{display:none}
+#videoPage h2{text-align:center;color:#38bdf8}
+.vCard{max-width:420px;margin:16px auto;background:#273449;border:1px solid #38bdf8;border-radius:14px;padding:18px;text-align:center;color:#fff}
+.vCard a{display:inline-block;background:#000;border:1px solid #38bdf8;color:#fff;text-decoration:none;border-radius:30px;padding:13px 26px;font-size:17px;margin-top:10px}
+.vCard blockquote{margin:0 auto}
+</style>
+<section id="videoPage">
+<h2>🎬 أغاني فيديو</h2>
+<div class="vCard"><h3>Ma'aliya Land</h3><p>أرض المعاليا 🇸🇩</p><div style="height:300px;border-radius:12px;background:linear-gradient(160deg,#c8102e,#111 55%,#007a3d);display:flex;align-items:center;justify-content:center;font-size:80px">🎬</div><a href="https://vm.tiktok.com/ZStrYARHC/">▶ شاهد على تيك توك</a></div>
+<div class="vCard"><h3>Sudan Place Called Home</h3><p>السودان... مكان اسمه الوطن 🇸🇩</p><div style="height:300px;border-radius:12px;background:linear-gradient(160deg,#c8102e,#111 55%,#007a3d);display:flex;align-items:center;justify-content:center;font-size:80px">🎬</div><a href="https://vm.tiktok.com/ZStrYSr4V/">▶ شاهد على تيك توك</a></div>
+</section>
+
+<script>
+let tabVideo=document.createElement('button');
+tabVideo.textContent='🎬 أغاني فيديو';
+document.getElementById('pageTabs').append(tabVideo);
+tabVideo.onclick=()=>{
+ videoPage.style.display='block';
+ romanticPage.style.display='none';
+ otherCards().forEach(c=>c.style.display='none');
+ let p=document.getElementById('pages');if(p)p.style.display='none';
+ document.querySelectorAll('#pageTabs button').forEach(b=>b.classList.remove('on'));
+ tabVideo.classList.add('on');
+ videoPage.scrollIntoView({behavior:'smooth'});
+};
+tabSudan.addEventListener('click',()=>{videoPage.style.display='none';tabVideo.classList.remove('on')});
+tabRomantic.addEventListener('click',()=>{videoPage.style.display='none';tabVideo.classList.remove('on')});
+</script>
 <!--FBPRO1-->
 <style>
 #mini{position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#111d;border:1px solid #d4af37;border-radius:16px;padding:10px;color:#fff;display:none;backdrop-filter:blur(8px)}
@@ -335,6 +407,250 @@ openApp.onclick=()=>{
  let intent='intent://'+u.host+u.pathname+u.search+'#Intent;scheme=https;package='+targetPkg+';S.browser_fallback_url='+encodeURIComponent(targetUrl)+';end';
  location.href=intent;
 };
+</script>
+
+<!--FBPRO5-->
+<style>
+body{background:#1e293b!important;color:#e2e8f0}
+#topBar{position:sticky;top:0;z-index:9996;display:flex;justify-content:space-between;align-items:center;background:#1e293b;padding:12px 16px;border-bottom:1px solid #334155}
+#logo{font-size:30px;font-weight:900;color:#38bdf8;text-shadow:2px 2px 0 #fff3}
+#logo span{color:#fff}
+#topBar .icons button{background:none;border:0;color:#fff;font-size:24px;margin-left:14px}
+.songCard{max-width:560px!important;margin:16px auto!important;background:#273449!important;border:1px solid #334155!important;border-radius:14px!important}
+#suggest{position:absolute;left:0;right:0;top:100%;z-index:9995;background:#334155;border-radius:0 0 10px 10px;overflow:hidden;display:none;text-align:right}
+#suggest div{padding:13px 16px;color:#fff;border-top:1px solid #475569;cursor:pointer}
+#suggest div:active{background:#475569}
+#foot{text-align:center;padding:28px 10px 110px;background:#1e293b;border-top:1px solid #334155;margin-top:30px}
+#foot a{color:#38bdf8;margin:0 10px;text-decoration:none;line-height:2.4}
+body.light{background:#f1f5f9!important;color:#111}
+body.light #topBar,body.light #foot{background:#f1f5f9}
+body.light .songCard{background:#fff!important;color:#111}
+</style>
+<script>
+let topBar=document.createElement('div');topBar.id='topBar';
+topBar.innerHTML='<div id="logo">fb<span>jango</span>🇸🇩</div><div class="icons"><button id="menuBtn">☰</button><button id="searchBtn">🔍</button><button id="moonBtn">🌙</button></div>';
+document.body.prepend(topBar);
+let auds=[...document.querySelectorAll('audio')];
+let cards2=auds.map(a=>{let c=a.parentElement;while(c.parentElement&&c.parentElement.querySelectorAll('audio').length===1)c=c.parentElement;c.classList.add('songCard');return c});
+function nameOf(a){let c=a.closest('.songCard');let h=c?c.querySelector('h1,h2,h3'):null;return h?h.textContent.trim():'أغنية'}
+let inp=document.querySelector('input[type=search],input[type=text],input:not([type])');
+if(inp){
+ inp.style.cssText+=';width:100%;box-sizing:border-box;background:#334155;color:#fff;border:0;border-radius:10px;padding:15px 16px;font-size:17px';
+ let wrap=document.createElement('div');wrap.style.cssText='position:relative;max-width:640px;margin:14px auto;padding:0 12px';
+ inp.parentNode.insertBefore(wrap,inp);wrap.append(inp);
+ let sug=document.createElement('div');sug.id='suggest';wrap.append(sug);
+ inp.addEventListener('input',()=>{
+  let q=inp.value.trim().toLowerCase();
+  let hits=auds.filter(a=>!q||nameOf(a).toLowerCase().includes(q));
+  sug.innerHTML=hits.map(a=>'<div>🎵 '+nameOf(a)+'</div>').join('');
+  sug.style.display=hits.length?'block':'none';
+  [...sug.children].forEach((d,i)=>d.onclick=()=>{sug.style.display='none';cards2[auds.indexOf(hits[i])].style.display='';cards2[auds.indexOf(hits[i])].scrollIntoView({behavior:'smooth',block:'center'});hits[i].play()});
+ });
+ inp.addEventListener('focus',()=>inp.dispatchEvent(new Event('input')));
+ document.addEventListener('click',e=>{if(!wrap.contains(e.target))sug.style.display='none'});
+ searchBtn.onclick=()=>{scrollTo({top:0,behavior:'smooth'});setTimeout(()=>inp.focus(),400)};
+}
+menuBtn.onclick=()=>{let d=document.getElementById('dotsBtn');if(d)d.click();else scrollTo({top:0,behavior:'smooth'})};
+moonBtn.onclick=()=>{document.body.classList.toggle('light');moonBtn.textContent=document.body.classList.contains('light')?'☀️':'🌙'};
+let foot=document.createElement('div');foot.id='foot';
+foot.innerHTML='<a href="#">About</a><a href="#">FAQ</a><a href="#">Terms of Service</a><br><a href="#">Privacy Policy</a><a href="#">Contact</a><div style="margin-top:16px;color:#94a3b8">© 2026 FB - Hamd Jango 🇸🇩</div>';
+document.body.append(foot);
+</script>
+
+<!--FBPRO4-->
+<style>
+#dotsBtn{position:fixed;top:70px;right:12px;z-index:9997;width:44px;height:44px;border-radius:50%;border:1px solid #d4af37;background:#111;color:#d4af37;font-size:24px}
+#pages{display:flex;justify-content:center;gap:8px;margin:18px 0 90px;flex-wrap:wrap}
+#pages button{min-width:44px;height:44px;border-radius:50%;border:1px solid #d4af37;background:#161616;color:#fff;font-size:16px;padding:0 12px}
+#pages button.on{background:#d4af37;color:#000;font-weight:bold}
+</style>
+<button id="dotsBtn">⋮</button>
+<script>
+let pb=document.getElementById('proBar');
+if(pb)pb.style.display='none';
+dotsBtn.onclick=()=>{
+ if(!pb)return;
+ let show=pb.style.display==='none';
+ pb.style.display=show?'block':'none';
+ if(show)scrollTo({top:0,behavior:'smooth'});
+};
+let cards=[...document.querySelectorAll('audio')].filter(a=>!a.closest('#romanticPage')).map(a=>{
+ let c=a.parentElement;
+ while(c.parentElement&&c.parentElement.querySelectorAll('audio').length===1)c=c.parentElement;
+ return c;
+});
+let per=2,page=1,total=Math.ceil(cards.length/per);
+let pages=document.createElement('div');pages.id='pages';
+if(cards.length)cards[cards.length-1].after(pages);
+function draw(){
+ cards.forEach((c,i)=>c.style.display=(i>=(page-1)*per&&i<page*per)?'':'none');
+ pages.innerHTML='';
+ let prev=document.createElement('button');prev.textContent='‹ السابق';
+ prev.onclick=()=>{if(page>1){page--;draw()}};pages.append(prev);
+ for(let i=1;i<=total;i++){
+  let b=document.createElement('button');b.textContent=i;
+  if(i===page)b.className='on';
+  b.onclick=()=>{page=i;draw();cards[(page-1)*per].scrollIntoView({behavior:'smooth'})};
+  pages.append(b);
+ }
+ let next=document.createElement('button');next.textContent='التالي ›';
+ next.onclick=()=>{if(page<total){page++;draw()}};pages.append(next);
+}
+if(total>1)draw();
+</script>
+
+<!--FBPRO8-->
+<style>
+html,body{overflow-x:hidden}
+body{font-size:15px!important}
+h1{font-size:26px!important;margin:10px 0!important}
+h2{font-size:20px!important;margin:8px 0!important}
+h3{font-size:17px!important;margin:6px 0!important}
+p{margin:6px 0!important;line-height:1.6}
+button{padding:9px 16px!important;font-size:15px!important}
+input,textarea,select{padding:11px!important;font-size:15px!important}
+audio{height:40px}
+.songCard,.rCard,.vCard{padding:12px!important;margin:10px auto!important;width:94%!important;box-sizing:border-box}
+#pageTabs{margin:10px 6px!important;gap:7px!important}
+#pageTabs button{padding:9px 14px!important;font-size:14px!important}
+#foot{padding:16px 8px 90px!important;margin-top:14px!important}
+#logo{font-size:24px!important}
+#loginTitle{display:block;width:94%;max-width:560px;margin:12px auto;background:#161616;color:#d4af37;border:1px solid #d4af37;border-radius:30px;padding:13px;font-size:17px}
+#loginPage{position:fixed;inset:0;z-index:10001;background:#1e293b;overflow-y:auto;display:none;padding:14px;box-sizing:border-box}
+#loginHead{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:14px}
+#loginHead b{font-size:20px;color:#d4af37}
+#backBtn{background:#334155;color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
+</style>
+<div id="loginPage"><div id="loginHead"><button id="backBtn">→</button><b>👤 تسجيل الدخول</b></div><div id="loginBody"></div></div>
+<script>
+let pass=document.querySelector('input[type=password]');
+if(pass){
+ let box=pass.parentElement;
+ while(box.parentElement&&box.parentElement.querySelectorAll('input').length<=3&&!box.parentElement.querySelector('audio'))box=box.parentElement;
+ let title=document.createElement('button');
+ title.id='loginTitle';title.textContent='👤 تسجيل الدخول ⋮';
+ box.parentNode.insertBefore(title,box);
+ document.getElementById('loginBody').append(box);
+ box.style.display='block';
+ title.onclick=()=>{loginPage.style.display='block';scrollTo(0,0)};
+ backBtn.onclick=()=>loginPage.style.display='none';
+}
+</script>
+
+<!--FBPRO9-->
+<style>
+.cBtn{background:#334155!important;color:#fff!important;border:1px solid #38bdf8!important;border-radius:30px;margin-top:10px}
+.cBox{display:none;margin-top:10px;text-align:right}
+.cBox input{width:100%;box-sizing:border-box;margin:4px 0;background:#1e293b;color:#fff;border:1px solid #475569;border-radius:10px}
+.cBox button{background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px;width:100%}
+.cItem{background:#1e293b;border-radius:10px;padding:8px 12px;margin:6px 0;color:#e2e8f0}
+.cItem b{color:#d4af37}
+</style>
+<script>
+const FBKEY='AIzaSyAIDrxUbXrkQxHoJhH9dT8QQZ6t__tkqhs';
+const FBURL='https://firestore.googleapis.com/v1/projects/fb-hamd-jango/databases/(default)/documents';
+document.querySelectorAll('h1,h2,h3').forEach(h=>{
+ if(h.textContent.includes('التعليقات والدردشة')){
+  let c=h.parentElement;
+  while(c.parentElement&&!c.parentElement.querySelector('audio')&&c.parentElement.children.length<4)c=c.parentElement;
+  c.style.display='none';
+ }
+});
+document.querySelectorAll('audio').forEach(a=>{
+ let card=a.parentElement;
+ while(card.parentElement&&card.parentElement.querySelectorAll('audio').length===1)card=card.parentElement;
+ let h=card.querySelector('h1,h2,h3');
+ let song=h?h.textContent.trim():a.src.split('/').pop();
+ let btn=document.createElement('button');btn.className='cBtn';btn.textContent='💬 التعليقات';
+ let box=document.createElement('div');box.className='cBox';
+ box.innerHTML='<div class="cList">⏳</div><input placeholder="اسمك" class="cName"><input placeholder="اكتب تعليقك..." class="cText"><button>إرسال 💬</button>';
+ card.append(btn,box);
+ let loaded=false;
+ async function load(){
+  try{
+   let r=await fetch(FBURL+':runQuery?key='+FBKEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'comments'}],where:{fieldFilter:{field:{fieldPath:'song'},op:'EQUAL',value:{stringValue:song}}},limit:50}})});
+   let d=await r.json();
+   let items=(Array.isArray(d)?d:[]).filter(x=>x.document).map(x=>x.document.fields);
+   box.querySelector('.cList').innerHTML=items.length?items.map(f=>'<div class="cItem"><b>'+(f.name?.stringValue||'زائر')+':</b> '+(f.text?.stringValue||'')+'</div>').join(''):'لسه ما فيش تعليقات، كن أول واحد 💬';
+   btn.textContent='💬 التعليقات ('+items.length+')';
+  }catch(e){box.querySelector('.cList').textContent='التعليقات حتشتغل بعد فتح قواعد Firebase'}
+ }
+ btn.onclick=()=>{box.style.display=box.style.display==='block'?'none':'block';if(!loaded){loaded=true;load()}};
+ box.querySelector('button').onclick=async()=>{
+  let name=box.querySelector('.cName').value.trim()||'زائر';
+  let text=box.querySelector('.cText').value.trim();
+  if(!text)return alert('اكتب تعليقك الأول');
+  let r=await fetch(FBURL+'/comments?key='+FBKEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{song:{stringValue:song},name:{stringValue:name},text:{stringValue:text},time:{integerValue:Date.now()}}})});
+  if(r.ok){box.querySelector('.cText').value='';load()}else alert('لسه محتاجين نفتح قواعد Firebase');
+ };
+});
+</script>
+
+<!--FBPRO10-->
+<style>
+#forumPage{display:none;max-width:600px;margin:0 auto;padding:10px}
+#forumPage h2{text-align:center;color:#d4af37}
+.roomTabs{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.roomTabs button{background:#161616;color:#fff;border:1px solid #d4af37;border-radius:30px}
+.roomTabs button.on{background:linear-gradient(90deg,#c8102e,#007a3d);font-weight:bold}
+.lesson{background:#273449;border:1px solid #38bdf8;border-radius:12px;padding:12px;margin:8px 0;color:#e2e8f0;text-align:right}
+.lesson b{color:#38bdf8}
+#msgs{min-height:220px;max-height:420px;overflow-y:auto;background:#111827;border-radius:14px;padding:10px;margin:10px 0}
+.msg{background:#273449;border-radius:12px;padding:8px 12px;margin:6px 0;color:#fff;text-align:right}
+.msg b{color:#d4af37}
+#forumPage input{width:100%;box-sizing:border-box;margin:4px 0;background:#334155;color:#fff;border:1px solid #475569;border-radius:10px}
+#sendMsg{width:100%;background:linear-gradient(90deg,#c8102e,#007a3d);color:#fff;border:0;border-radius:30px}
+</style>
+<section id="forumPage">
+<h2>💬 المنتدى</h2>
+<div class="roomTabs"><button id="roomChat" class="on">🗣️ دردشة الزوار</button><button id="roomLearn">🎓 إنتاج أغاني AI</button></div>
+<div id="lessons" style="display:none">
+<div class="lesson"><b>درس 1: البرومبت</b><br>اكتب: النوع + الإحساس + الآلات + صوت المغني. مثال: Afro-fusion, emotional, guitar and piano, male vocal</div>
+<div class="lesson"><b>درس 2: السرعة والمقام</b><br>BPM هي سرعة الأغنية، 90 هادية و120 راقصة. المقام زي D minor بيدي إحساس حزين.</div>
+<div class="lesson"><b>درس 3: الكلمات</b><br>قسمها: Intro ثم Verse ثم Chorus، وخلي الكورس قصير وسهل يتحفظ.</div>
+</div>
+<div id="msgs">⏳</div>
+<input id="forumName" placeholder="اسمك">
+<input id="forumText" placeholder="اكتب رسالتك...">
+<button id="sendMsg">إرسال 💬</button>
+</section>
+<script>
+let room='chat',forumTimer=null;
+let tabForum=document.createElement('button');tabForum.textContent='💬 المنتدى';
+document.getElementById('pageTabs').append(tabForum);
+forumName.value=localStorage.fbname||'';
+async function loadMsgs(){
+ try{
+  let r=await fetch(FBURL+':runQuery?key='+FBKEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'forum'}],where:{fieldFilter:{field:{fieldPath:'room'},op:'EQUAL',value:{stringValue:room}}},limit:100}})});
+  let d=await r.json();
+  let items=(Array.isArray(d)?d:[]).filter(x=>x.document).map(x=>x.document.fields).sort((a,b)=>(a.time?.integerValue||0)-(b.time?.integerValue||0));
+  msgs.innerHTML=items.length?items.map(f=>'<div class="msg"><b>'+(f.name?.stringValue||'زائر')+':</b> '+(f.text?.stringValue||'')+'</div>').join(''):'لسه ما فيش رسائل، ابدأ انت 💬';
+  msgs.scrollTop=msgs.scrollHeight;
+ }catch(e){msgs.textContent='المنتدى حيشتغل بعد فتح قواعد Firebase'}
+}
+function setRoom(r){
+ room=r;lessons.style.display=r==='learn'?'block':'none';
+ roomChat.classList.toggle('on',r==='chat');roomLearn.classList.toggle('on',r==='learn');
+ loadMsgs();
+}
+roomChat.onclick=()=>setRoom('chat');
+roomLearn.onclick=()=>setRoom('learn');
+sendMsg.onclick=async()=>{
+ let name=forumName.value.trim()||'زائر',text=forumText.value.trim();
+ if(!text)return alert('اكتب رسالتك الأول');
+ localStorage.fbname=name;
+ let r=await fetch(FBURL+'/forum?key='+FBKEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{room:{stringValue:room},name:{stringValue:name},text:{stringValue:text},time:{integerValue:Date.now()}}})});
+ if(r.ok){forumText.value='';loadMsgs()}else alert('لسه محتاجين نفتح قواعد Firebase');
+};
+tabForum.onclick=()=>{
+ forumPage.style.display='block';romanticPage.style.display='none';videoPage.style.display='none';
+ otherCards().forEach(c=>c.style.display='none');
+ let p=document.getElementById('pages');if(p)p.style.display='none';
+ document.querySelectorAll('#pageTabs button').forEach(b=>b.classList.remove('on'));tabForum.classList.add('on');
+ forumPage.scrollIntoView({behavior:'smooth'});loadMsgs();
+ clearInterval(forumTimer);forumTimer=setInterval(loadMsgs,6000);
+};
+['tabSudan','tabRomantic'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{forumPage.style.display='none';clearInterval(forumTimer)}));
 </script>
 </body>
 </html>
