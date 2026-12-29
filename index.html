@@ -681,5 +681,40 @@ let installEvent=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;installBtn.style.display='block'});
 installBtn.onclick=async()=>{if(installEvent){installEvent.prompt();await installEvent.userChoice;installBtn.style.display='none'}};
 </script>
+
+<!--FBPRO13-->
+<style>
+#learnPage{display:none;max-width:600px;margin:0 auto;padding:10px}
+#learnPage h2{text-align:center;color:#38bdf8}
+#learnPage details{background:#273449;border:1px solid #38bdf8;border-radius:12px;padding:12px;margin:8px 0;color:#e2e8f0;text-align:right}
+#learnPage summary{color:#d4af37;font-weight:bold;cursor:pointer}
+#learnPage code{display:block;background:#111827;color:#7dd3fc;border-radius:8px;padding:10px;margin:8px 0;direction:ltr;text-align:left;word-break:break-word}
+.copyP{background:#38bdf8;color:#000;border:0;border-radius:30px}
+.task{color:#f9a8d4}
+</style>
+<section id="learnPage">
+<h2>🎓 تعلّم صناعة أغاني AI</h2>
+<details open><summary>الدرس 1: الفكرة والكلمات</summary><p>اختار إحساس واحد: حنين، فرح، حب، وطن. اكتب الكلمات مقسمة: Intro ثم Verse ثم Chorus، وخلي الكورس قصير وسهل يتحفظ ويتكرر.</p><p class="task">✍️ واجب: اكتب كورس من 4 سطور عن مدينتك.</p></details>
+<details><summary>الدرس 2: برومبت الأسلوب</summary><p>البرومبت = النوع + الإحساس + الآلات + صوت المغني + السرعة والمقام.</p><code>Sudanese Afro-fusion, emotional and proud, oud and guitar and soft piano, warm male vocal, 101 BPM, D minor</code><button class="copyP">نسخ البرومبت</button><p class="task">✍️ واجب: غيّر آلة واحدة وجرّب تاني، واسمع الفرق.</p></details>
+<details><summary>الدرس 3: السرعة والمقام</summary><p>BPM هي سرعة الأغنية: 80-95 هادية وحزينة، 100-115 متوازنة، 120+ راقصة. المقام الصغير Minor حزين، والكبير Major فرحان.</p><p class="task">✍️ واجب: اعمل نفس الكلمات بسرعتين مختلفتين وقارن.</p></details>
+<details><summary>الدرس 4: الصوت والأداء</summary><p>اكتب نوع الصوت بوضوح: male أو female، دافي أو قوي، وفيه أوتوتيون ولا طبيعي.</p><code>Deep warm male vocal, emotional delivery, light auto-tune, clear Arabic pronunciation</code><button class="copyP">نسخ البرومبت</button></details>
+<details><summary>الدرس 5: الغلاف والنشر</summary><p>اعمل غلاف مربع واضح فيه اسم الأغنية بخط كبير، وانشر على يوتيوب وتيك توك وفيسبوك، واكتب وصف فيه كلمات الأغنية وهاشتاقات.</p><p class="task">✍️ واجب: انشر أول أغنية وشارك رابطها في المنتدى هنا.</p></details>
+</section>
+<script>
+let tabLearn=document.createElement('button');tabLearn.textContent='🎓 تعلّم AI';
+document.getElementById('pageTabs').append(tabLearn);
+document.querySelectorAll('.copyP').forEach(b=>b.onclick=async()=>{
+ await navigator.clipboard.writeText(b.previousElementSibling.textContent);
+ b.textContent='اتنسخ ✅';setTimeout(()=>b.textContent='نسخ البرومبت',1500);
+});
+tabLearn.onclick=()=>{
+ learnPage.style.display='block';romanticPage.style.display='none';videoPage.style.display='none';forumPage.style.display='none';
+ otherCards().forEach(c=>c.style.display='none');
+ let p=document.getElementById('pages');if(p)p.style.display='none';
+ document.querySelectorAll('#pageTabs button').forEach(b=>b.classList.remove('on'));tabLearn.classList.add('on');
+ learnPage.scrollIntoView({behavior:'smooth'});
+};
+['tabSudan','tabRomantic'].forEach(id=>document.getElementById(id).addEventListener('click',()=>learnPage.style.display='none'));
+</script>
 </body>
 </html>
