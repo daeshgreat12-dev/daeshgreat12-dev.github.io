@@ -18,8 +18,57 @@ section { padding:30px 20px; max-width:700px; margin:auto; }
 .btn3 { background:#000; border:1px solid #fff; }
 footer { color:#888; padding:30px; font-size:14px; }
 </style>
-</head>
-<body>
+<style id="pro">
+body{background:linear-gradient(180deg,#000 0%,#111 45%,#1a0505 75%,#03140a 100%)!important;color:#fff!important;font-family:Arial,sans-serif!important}
+h1{font-size:76px!important;letter-spacing:4px;margin:28px 0 4px!important;background:linear-gradient(90deg,#d21034,#f6c453,#007a3d);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+h2{color:#f6c453!important;font-size:30px!important;margin:42px 0 18px!important}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;border:1px solid rgba(246,196,83,.45)!important;border-radius:22px!important;padding:22px!important;margin:16px auto!important;max-width:560px!important;box-shadow:0 12px 35px rgba(0,0,0,.55)!important;text-align:center!important}
+.card h3{color:#f6c453!important;font-size:24px!important;margin:0 0 16px!important;letter-spacing:.5px}
+audio{width:100%!important;height:46px!important;border-radius:30px!important;outline:none}
+a{border-radius:30px!important;font-weight:bold!important;box-shadow:0 8px 22px rgba(0,0,0,.45)!important}
+</style><style id="pro2">
+h1{font-size:58px!important}
+.card{max-width:400px!important;padding:16px 18px!important;margin:12px auto!important;border-radius:18px!important}
+.card h3{font-size:20px!important;margin:0 0 12px!important}
+audio{height:40px!important}
+.dl{padding:9px 22px!important;margin-top:12px!important;font-size:15px!important}
+.comments{max-width:400px!important;padding:18px!important}
+</style></head>
+<body><!--extra-->
+<style>
+.langs{position:sticky;top:0;z-index:9;background:rgba(0,0,0,.85);padding:12px;text-align:center}
+.langs button{background:#111;color:#f6c453;border:1px solid #f6c453;border-radius:25px;padding:9px 16px;margin:3px;font-weight:bold;font-size:15px}
+.dl{display:inline-block;margin-top:14px;background:linear-gradient(90deg,#d21034,#007a3d);color:#fff!important;padding:11px 26px;text-decoration:none}
+.comments{max-width:560px;margin:35px auto;padding:22px;background:rgba(255,255,255,.06);border:1px solid rgba(246,196,83,.45);border-radius:22px;text-align:center}
+</style>
+<div class="langs">
+<button onclick="setLang('ar')">العربية</button>
+<button onclick="setLang('en')">English</button>
+<button onclick="setLang('fr')">Français</button>
+<button onclick="setLang('sw')">Kiswahili</button>
+</div>
+<script>
+const T={
+ar:{sub:'أغاني وطنية سودانية',songs:'الأغاني',dl:'⬇ تنزيل الأغنية',com:'التعليقات والدردشة',soon:'قريباً هنا تقدر تكتب تعليقك وتتكلم معانا'},
+en:{sub:'Sudanese Patriotic Songs',songs:'Songs',dl:'⬇ Download Song',com:'Comments & Chat',soon:'Soon you will be able to comment and chat with us here'},
+fr:{sub:'Chansons patriotiques soudanaises',songs:'Chansons',dl:'⬇ Télécharger',com:'Commentaires & Discussion',soon:'Bientôt, vous pourrez commenter et discuter ici'},
+sw:{sub:'Nyimbo za Kizalendo za Sudan',songs:'Nyimbo',dl:'⬇ Pakua Wimbo',com:'Maoni na Gumzo',soon:'Hivi karibuni utaweza kutoa maoni na kuzungumza nasi hapa'}};
+function setLang(l){
+document.documentElement.lang=l;
+document.documentElement.dir=(l=='ar')?'rtl':'ltr';
+document.querySelectorAll('*').forEach(e=>{
+if(e.children.length==0){
+let t=e.textContent.trim();
+if(['أغاني وطنية سودانية','Sudanese Patriotic Songs','Chansons patriotiques soudanaises','Nyimbo za Kizalendo za Sudan'].includes(t))e.textContent=T[l].sub;
+if(['الأغاني','Songs','Chansons','Nyimbo'].includes(t))e.textContent=T[l].songs;
+}});
+document.querySelectorAll('.dl').forEach(e=>e.textContent=T[l].dl);
+let c=document.getElementById('comTitle');if(c)c.textContent=T[l].com;
+let m=document.getElementById('comMsg');if(m)m.textContent=T[l].soon;
+localStorage.setItem('lang',l);}
+window.addEventListener('load',()=>setLang(localStorage.getItem('lang')||'ar'));
+</script>
+<!--/extra-->
 <div class="flag"></div>
 <header>
 <h1>FB</h1><p class='sub'>Hamd Jango</p>
@@ -31,14 +80,65 @@ footer { color:#888; padding:30px; font-size:14px; }
 </header>
 <section>
 <h2>أحدث الأغاني</h2>
-<div class="card"><h3>Sudan Land of Ancient</h3><audio controls preload="none" style="width:100%" src="b41505bce3b45bc302b6dce117d94e8c_1798117471769-mc.mp3"></audio></div>
-<div class="card"><h3>Jabal Marra - Cowboy Style</h3><audio controls preload="none" style="width:100%" src="Create_Music__onlymusic.ai.mp3"></audio></div>
-<div class="card"><h3>People of Sudan</h3><audio controls preload="none" style="width:100%" src="Sudan%20bread%20%26%20sold.mp3"></audio></div>
+<div class="card"><h3>Sudan Land of Ancient</h3><audio controls preload="none" style="width:100%" src="b41505bce3b45bc302b6dce117d94e8c_1798117471769-mc.mp3"></audio><br><a class="dl" href="b41505bce3b45bc302b6dce117d94e8c_1798117471769-mc.mp3" download>⬇ تنزيل الأغنية</a></div>
+<div class="card"><h3>Jabal Marra - Cowboy Style</h3><audio controls preload="none" style="width:100%" src="Create_Music__onlymusic.ai.mp3"></audio><br><a class="dl" href="Create_Music__onlymusic.ai.mp3" download>⬇ تنزيل الأغنية</a></div>
+<div class="card"><h3>People of Sudan</h3><audio controls preload="none" style="width:100%" src="Sudan%20bread%20%26%20sold.mp3"></audio><br><a class="dl" href="Sudan%20bread%20%26%20sold.mp3" download>⬇ تنزيل الأغنية</a></div>
 </section>
 <section>
 <h2>عن FB</h2>
 <p>فنان سوداني بيقدم أغاني وطنية بكلماته، بمساعدة الذكاء الاصطناعي في التلحين والإنتاج.</p>
 </section>
 <footer>FB Sudan Music</footer>
-</body>
+<div class="comments" id="policy">
+<div data-pol="ar"><h2>سياسة الموقع وقواعده</h2><p style="text-align:right;line-height:2">
+• الرفع للمشتركين فقط، بعد إنشاء حساب<br>
+• الملفات MP3 فقط، وأقصى حجم 15 MB<br>
+• برفعك الملف أنت تؤكد أن الأغنية لك أو لديك حق نشرها<br>
+• ممنوع نشر أغاني الآخرين باسمك أو انتهاك حقوق النشر<br>
+• ممنوع الإساءة والتحريض وأي محتوى مخالف للقانون<br>
+• كل ملف ينتظر موافقة الإدارة قبل ظهوره للناس<br>
+• للإدارة حذف أي ملف أو حساب مخالف<br>
+• يمكنك حذف أغنيتك بنفسك في أي وقت<br>
+• يمكنك الإبلاغ عن أي ملف مخالف لمراجعته<br>
+• تكرار المخالفة يؤدي إلى إغلاق الحساب</p></div>
+<div data-pol="en" style="display:none"><h2>Site Policy & Rules</h2><p style="text-align:left;line-height:2">
+• Uploading is for registered members only<br>
+• MP3 files only, maximum size 15 MB<br>
+• By uploading, you confirm the song is yours or you have the right to publish it<br>
+• Publishing other artists' songs as your own is forbidden<br>
+• Abuse, incitement, and illegal content are forbidden<br>
+• Every file waits for admin approval before going public<br>
+• Admin may delete any violating file or account<br>
+• You may delete your own song at any time<br>
+• You may report any violating file for review<br>
+• Repeated violations will close the account</p></div>
+<div data-pol="fr" style="display:none"><h2>Politique et règles du site</h2><p style="text-align:left;line-height:2">
+• Le téléversement est réservé aux membres inscrits<br>
+• Fichiers MP3 uniquement, taille maximale 15 MB<br>
+• En téléversant, vous confirmez que la chanson est à vous ou que vous avez le droit de la publier<br>
+• Publier les chansons d'autres artistes sous votre nom est interdit<br>
+• Les abus, l'incitation et tout contenu illégal sont interdits<br>
+• Chaque fichier attend l'approbation de l'administration<br>
+• L'administration peut supprimer tout fichier ou compte en infraction<br>
+• Vous pouvez supprimer votre chanson à tout moment<br>
+• Vous pouvez signaler tout fichier en infraction<br>
+• Les infractions répétées entraînent la fermeture du compte</p></div>
+<div data-pol="sw" style="display:none"><h2>Sera na Sheria za Tovuti</h2><p style="text-align:left;line-height:2">
+• Kupakia ni kwa wanachama waliosajiliwa tu<br>
+• Faili za MP3 tu, ukubwa wa juu 15 MB<br>
+• Kwa kupakia, unathibitisha wimbo ni wako au una haki ya kuuchapisha<br>
+• Kuchapisha nyimbo za wasanii wengine kwa jina lako ni marufuku<br>
+• Matusi, uchochezi na maudhui haramu ni marufuku<br>
+• Kila faili linasubiri idhini ya msimamizi kabla ya kuonekana<br>
+• Msimamizi anaweza kufuta faili au akaunti inayokiuka sheria<br>
+• Unaweza kufuta wimbo wako wakati wowote<br>
+• Unaweza kuripoti faili linalokiuka sheria<br>
+• Kukiuka sheria mara kwa mara kutafunga akaunti</p></div>
+</div>
+<script id="policyJs">
+function showPolicy(){let l=document.documentElement.lang||'ar';
+document.querySelectorAll('[data-pol]').forEach(e=>e.style.display=(e.dataset.pol==l)?'block':'none');}
+new MutationObserver(showPolicy).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+window.addEventListener('load',showPolicy);
+</script><div class="comments"><h2 id="comTitle">التعليقات والدردشة</h2><p id="comMsg">قريباً هنا تقدر تكتب تعليقك وتتكلم معانا</p></div></body>
 </html>
